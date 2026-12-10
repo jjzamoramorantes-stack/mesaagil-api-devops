@@ -6,9 +6,8 @@ from dominio import Estado, MotivoRequerido, TransicionInvalida, validar_cambio_
 class CambioEstadoTests(unittest.TestCase):
     def test_rechaza_reapertura_sin_motivo(self):
         for motivo in (None, "", " \t "):
-            with self.subTest(motivo=motivo):
-                with self.assertRaises(MotivoRequerido):
-                    validar_cambio_estado(Estado.CERRADA, Estado.ABIERTA, motivo)
+            with self.subTest(motivo=motivo), self.assertRaises(MotivoRequerido):
+                validar_cambio_estado(Estado.CERRADA, Estado.ABIERTA, motivo)
 
     def test_acepta_y_normaliza_el_motivo_de_reapertura(self):
         motivo = validar_cambio_estado(
