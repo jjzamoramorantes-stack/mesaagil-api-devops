@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mesa Ágil | Solicitudes de soporte</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand"><span aria-hidden="true" class="brand-icon">M</span>Mesa Ágil</div>
+  </header>
+
+  <main id="mesa" data-endpoint="{{ url_for('listar_solicitudes') }}"
+        data-transiciones="{{ transiciones | tojson | forceescape }}">
+    <h1>Solicitudes de soporte</h1>
+    <div class="workspace">
+      <section class="panel intake" aria-labelledby="intake-heading">
+        <h2 id="intake-heading">Nueva solicitud</h2>
+        <form id="crear">
+          <label>Título
+            <input name="titulo" maxlength="120" required placeholder="Ej. Error al iniciar sesión">
+          </label>
+          <label>Descripción
+            <textarea name="descripcion" rows="5" maxlength="2000" required
+                      placeholder="Describe el problema y cuándo ocurre"></textarea>
+          </label>
+          <label>Prioridad
+            <select name="prioridad">
+              <option value="baja">Baja</option>
+              <option value="media" selected>Media</option>
+              <option value="alta">Alta</option>
+            </select>
+          </label>
+          <button class="primary" type="submit">Registrar solicitud</button>
+          <p id="registro" class="feedback" role="status"></p>
+        </form>
+      </section>
+
+      <section class="panel queue" aria-labelledby="queue-heading">
+        <h2 id="queue-heading">Bandeja de solicitudes</h2>
+        <form id="filtros" class="filters">
+          <label>Estado
+            <select name="estado">
+              <option value="">Todos los estados</option>
+              <option value="abierta">Abierta</option>
+              <option value="en_progreso">En progreso</option>
+              <option value="cerrada">Cerrada</option>
+            </select>
+          </label>
+          <label>Prioridad
+            <select name="prioridad">
+              <option value="">Todas las prioridades</option>
+              <option value="baja">Baja</option>
+              <option value="media">Media</option>
+              <option value="alta">Alta</option>
+            </select>
+          </label>
+        </form>
+        <p id="bandeja-status" class="feedback" role="status"></p>
+        <div id="solicitudes"></div>
+        <nav id="paginacion" aria-label="Páginas de solicitudes" hidden>
+          <button id="anterior" type="button">Anterior</button>
+          <span id="pagina"></span>
+          <button id="siguiente" type="button">Siguiente</button>
+        </nav>
+      </section>
+    </div>
+    <noscript>Activa JavaScript para gestionar las solicitudes desde la interfaz.</noscript>
+  </main>
+
+  <template id="solicitud">
+    <article class="ticket">
+      <div class="ticket-meta">
+        <span class="ticket-id"></span>
+        <span class="ticket-estado badge"></span>
+        <span class="ticket-prioridad badge"></span>
+      </div>
+      <h3 class="ticket-titulo"></h3>
+      <p class="ticket-descripcion"></p>
+      <p class="ticket-motivo" hidden></p>
+      <details>
+        <summary>Gestionar solicitud</summary>
+        <form class="edit-priority">
+          <label>Prioridad
+            <select name="prioridad">
+              <option value="baja">Baja</option>
+              <option value="media">Media</option>
+              <option value="alta">Alta</option>
+            </select>
+          </label>
+          <button type="submit">Guardar prioridad</button>
+        </form>
+        <form class="edit-state">
+          <label>Nuevo estado
+            <select name="estado"></select>
+          </label>
+          <label class="motivo-campo" hidden>Motivo de reapertura
+            <textarea name="motivo" rows="2" maxlength="500"></textarea>
+          </label>
+          <button type="submit">Guardar estado</button>
+        </form>
+        <p class="ticket-feedback feedback" role="status"></p>
+      </details>
+    </article>
+  </template>
+</body>
+</html>
