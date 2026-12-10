@@ -5,6 +5,7 @@ on:
     branches: [main]
   push:
     branches: [main]
+  workflow_dispatch:
 
 env:
   REGISTRY: ghcr.io
@@ -41,12 +42,12 @@ jobs:
 
       - name: Pruebas unitarias, integración y E2E con umbral de cobertura >= 80%
         run: |
-          pytest -v --cov=app --cov=dominio --cov-report=term-missing --cov-fail-under=80 tests e2e
+          python -m pytest -v --cov=app --cov=dominio --cov-report=term-missing --cov-fail-under=80 tests e2e
 
   construir-escanear-desplegar:
     name: 2. Build OCI, Escaneo Trivy, GHCR y Despliegue Staging
     needs: calidad-y-pruebas
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: read
