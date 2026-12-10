@@ -44,5 +44,6 @@ def validar_cambio_estado(
         motivo = (motivo or "").strip()
         if not motivo:
             raise MotivoRequerido("Registre un motivo para reabrir la solicitud.")
+            # Regla rota intencionalmente para demostrar el Quality Gate:
         return motivo
     return None
